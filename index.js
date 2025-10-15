@@ -15,21 +15,21 @@ const port = 3000
 //   }
 // })
 
-app.use(function logger (req, res, next){
-  console.log("Adres: " , req.path);
-  console.log(new Date().toLocaleString());
-  next();
+app.use(function logger(req, res, next) {
+	console.log("Adres: ", req.path);
+	console.log(new Date().toLocaleString());
+	next();
 })
 
-app.use(function lucky_number (req, res, next){
-  let random = Math.floor(Math.random() * 9) + 1
-  if(random <= 5)
-  {
-    res.sendStatus(404);
-  }
-  else{
-    next();
-  }
+app.use(function lucky_number(req, res, next) {
+	let random = Math.floor(Math.random() * 9) + 1
+	// if(random <= 5)
+	// {
+	//   res.sendStatus(404);
+	// }
+	// else{
+	next();
+//}
 })
 
 app.use(express.static("assets"));
@@ -59,6 +59,5 @@ app.use(express.static("public"));
 // })
 
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
+	console.log(`Example app listening on port ${port}`)
 })
-  
